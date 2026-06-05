@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Appointment Booker</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="panel auth-panel">
+      <div>
+        <p class="eyebrow">Appointment Booker</p>
+        <h1>Book and manage client appointments</h1>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Account mode">
+        <button class="tab active" id="showSignup" type="button">Sign up</button>
+        <button class="tab" id="showSignin" type="button">Sign in</button>
+      </div>
+
+      <form id="authForm" class="form">
+        <label id="nameField">
+          Name
+          <input id="name" name="name" autocomplete="name" value="Ben">
+        </label>
+        <label>
+          Email
+          <input id="email" name="email" type="email" autocomplete="email" value="ben@example.com" required>
+        </label>
+        <label>
+          Password
+          <input id="password" name="password" type="password" autocomplete="current-password" value="secret123" required>
+        </label>
+        <button type="submit" class="primary-button" id="authSubmit">Create account</button>
+      </form>
+    </section>
+
+    <section class="panel booking-panel">
+      <div class="panel-header">
+        <div>
+          <p class="eyebrow">Calendar</p>
+          <h2>Appointments</h2>
+        </div>
+        <button id="refreshAppointments" class="icon-button" type="button" title="Refresh appointments">Refresh</button>
+      </div>
+
+      <form id="appointmentForm" class="form appointment-form">
+        <label>
+          Client name
+          <input id="clientName" value="Jordan Client" required>
+        </label>
+        <label>
+          Client email
+          <input id="clientEmail" type="email" value="jordan@example.com" required>
+        </label>
+        <label>
+          Service
+          <input id="service" value="Consultation" required>
+        </label>
+        <label>
+          Starts
+          <input id="startsAt" type="datetime-local" required>
+        </label>
+        <label>
+          Ends
+          <input id="endsAt" type="datetime-local" required>
+        </label>
+        <label class="wide">
+          Notes
+          <textarea id="notes" rows="3">First appointment</textarea>
+        </label>
+        <button type="submit" class="primary-button wide">Book appointment</button>
+      </form>
+
+      <p id="statusMessage" class="status-message" role="status"></p>
+      <div id="appointments" class="appointment-list"></div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
